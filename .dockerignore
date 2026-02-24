@@ -1,0 +1,13 @@
+build
+.gradle
+out
+**/build
+**/out
+*.class
+*.jar
+*.war
+.idea
+.vscode
+target
+node_modules
+/.git

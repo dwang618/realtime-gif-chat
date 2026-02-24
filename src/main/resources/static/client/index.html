@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Realtime GIF Chat — Demo Client</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .container { display: flex; gap: 20px; }
+    .left, .right { flex: 1; }
+    .gif-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .gif-item { width: 120px; cursor: pointer; border: 2px solid transparent; }
+    .gif-item.selected { border-color: #007bff; }
+    img { width: 100%; height: auto; display:block; }
+    .messages { max-height: 400px; overflow:auto; border:1px solid #eee; padding:8px; }
+  </style>
+</head>
+<body>
+  <h1>Realtime GIF Chat — Demo Client</h1>
+
+  <!-- Header / controls: selects room and sender identity -->
+  <div>
+    <label>Room: <input id="roomId" value="room-1"/></label>
+    <label>Sender: <input id="senderId" value="alice"/></label>
+  </div>
+
+  <div class="container">
+    <div class="left">
+      <!-- GIF selection: shows server-side GIFs for quick selection -->
+      <h3>Available GIFs (server folder)</h3>
+      <div id="gifList" class="gif-grid">(loading...)</div>
+
+      <!-- Upload area: choose a local GIF file and upload/send it to the room -->
+      <h4>Or upload a GIF from your machine</h4>
+      <input id="fileInput" type="file" accept="image/gif" />
+      <button id="uploadBtn">Upload & Send</button>
+    </div>
+
+    <div class="right">
+      <!-- Chat display: real-time messages received via STOMP -->
+      <h3>Chat</h3>
+      <div class="messages" id="messages"></div>
+      <div style="margin-top:8px">
+        <!-- Action: send the currently selected GIF from the server folder -->
+        <button id="sendBtn">Send Selected GIF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@8.1.0/umd/stomp.umd.min.js"></script>
+  <script src="/client/app.js"></script>
+</body>
+</html>
